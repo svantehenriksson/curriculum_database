@@ -1,6 +1,6 @@
 # Mathematics Topics for Grades 7-9 (Clear English Draft)
 
-Short answer to your format question: **yes, Markdown is the most logical primary format** for this document.
+**Markdown is the most logical primary format** for this document.
 
 - It is easy to read and edit.
 - It is version-control friendly.
@@ -82,6 +82,9 @@ These are the topics that follow most directly from the national wording and sho
 40. Linear inequalities  
 41. Number sequences  
 42. Proportion equations
+
+Perehdytään muuttujan käsitteeseen ja lausekkeen arvon laskemiseen. Harjoitellaan potenssilausekkeiden sieventämistä. Tutustutaan polynomin käsitteeseen ja harjoitellaan polynomien yhteen-, vähennys- ja kertolaskua. Harjoitellaan muodostamaan lausekkeita ja sieventämään niitä. Muodostetaan ja ratkaistaan ensimmäisen asteen yhtälöitä ja vaillinaisia toisen asteen yhtälöitä. Ratkaistaan yhtälöpareja graafisesti ja algebrallisesti. Tutustutaan ensimmäisen asteen epäyhtälöihin ja ratkaistaan niitä. Syvennetään oppilaiden taitoa tutkia ja muodostaa lukujonoja. Käytetään verrantoa tehtävien ratkaisussa.
+
 
 ### 4) Functions and Representations
 
