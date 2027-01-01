@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -22,7 +23,14 @@ def _pandoc_executable() -> str:
 def run(args: list[str], source: str | None = None) -> str:
     if args and args[0] == "pandoc":
         args = [_pandoc_executable(), *args[1:]]
-    return subprocess.run(args, input=source, text=True, capture_output=True, check=True).stdout
+    return subprocess.run(
+        args,
+        input=source,
+        text=True,
+        encoding="utf-8",
+        capture_output=True,
+        check=True,
+    ).stdout
 
 
 def preprocess_markdown(source: str) -> str:
@@ -99,6 +107,19 @@ def _decorate_components(page: lx.HtmlElement) -> None:
                 elem.insert(0, _tag("box-title", title))
 
 
+def _rewrite_image_paths(root: lx.HtmlElement, markdown_path: Path, output_dir: Path) -> None:
+    for img in root.iter("img"):
+        src = img.get("src")
+        if not src:
+            continue
+        # Keep absolute URLs untouched.
+        if re.match(r"^[a-zA-Z]+://", src):
+            continue
+        source_abs = (markdown_path.parent / src).resolve()
+        relative_from_output = Path(os.path.relpath(source_abs, output_dir.resolve())).as_posix()
+        img.set("src", relative_from_output)
+
+
 def _validate_pages(root: lx.HtmlElement, spread_id: str) -> tuple[lx.HtmlElement, lx.HtmlElement]:
     pages = list(root)
     if len(pages) != 2:
@@ -136,6 +157,7 @@ def render_spread(
     spread_id: str,
     page_left_no: int,
     seen_exercise_ids: set[str],
+    output_dir: Path,
 ) -> RenderedSpread:
     source = preprocess_markdown(markdown_path.read_text(encoding="utf-8"))
     ast_obj = json.loads(
@@ -156,6 +178,7 @@ def render_spread(
     student_fragment = ast_to_html_fragment(student_ast)
 
     root = lx.fragment_fromstring(student_fragment, create_parent="div")
+    _rewrite_image_paths(root, markdown_path, output_dir)
     left, right = _validate_pages(root, spread_id)
     _decorate_components(left)
     _decorate_components(right)
@@ -253,7 +276,7 @@ def render_book(manifest_path: Path, output_dir: Path) -> dict[str, Path]:
     for spread in manifest["spreads"]:
         spread_path = root / spread
         spread_id = spread_path.stem
-        rendered.append(render_spread(spread_path, spread_id, page_no, seen_exercise_ids))
+        rendered.append(render_spread(spread_path, spread_id, page_no, seen_exercise_ids, output_dir))
         page_no += 2
 
     spread_body = "".join(r.spread_html for r in rendered)
