@@ -1,0 +1,182 @@
+@font-face { font-family:Lato; src:url("../../tajua-reference/assets/fonts/Lato_400Regular.ttf") format("truetype"); font-style:normal; font-weight:400; }
+@font-face { font-family:Lato; src:url("../../tajua-reference/assets/fonts/Lato_700Bold.ttf") format("truetype"); font-style:normal; font-weight:700; }
+@font-face { font-family:Lato; src:url("../../tajua-reference/assets/fonts/Lato_400Regular_Italic.ttf") format("truetype"); font-style:italic; font-weight:400; }
+@font-face { font-family:Lato; src:url("../../tajua-reference/assets/fonts/Lato_700Bold_Italic.ttf") format("truetype"); font-style:italic; font-weight:700; }
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font-family: var(--body-family);
+  font-size: var(--body-size);
+  line-height: var(--body-line-height);
+}
+body { background: #ececec; }
+
+.spread {
+  display: flex;
+  width: calc(2 * var(--page-width));
+  height: var(--page-height);
+  margin: 8mm auto;
+  background: var(--white);
+  break-inside: avoid;
+}
+
+.single-page {
+  width: var(--page-width);
+  height: var(--page-height);
+  margin: 8mm auto;
+  background: var(--white);
+  break-inside: avoid;
+}
+
+.page {
+  position: relative;
+  width: var(--page-width);
+  height: var(--page-height);
+  padding: var(--top) var(--inside) var(--bottom) var(--outside);
+  counter-reset: exercise;
+  overflow: hidden;
+}
+
+.spread .page.theory { border-right: 0.35pt solid var(--rule); }
+
+.page h1 {
+  color: var(--burgundy);
+  font-size: var(--heading-size);
+  font-weight: var(--heading-weight);
+  line-height: 1.14;
+  margin: 0 0 4mm;
+}
+
+.page h1::after {
+  display: block;
+  content: "";
+  height: var(--heading-rule-thickness);
+  width: min(100%, var(--heading-rule-width));
+  background: var(--burgundy);
+  margin-top: 1.5mm;
+}
+
+h2 {
+  color: var(--burgundy);
+  font-size: var(--section-size);
+  line-height: 1.16;
+  margin: 0 0 2mm;
+}
+
+h3 {
+  margin: 0 0 1.4mm;
+  font-size: var(--exercise-heading-size);
+  line-height: 1.18;
+}
+
+p { margin: 0 0 2mm; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 0 0 2mm; padding-left: 5mm; }
+li { margin-bottom: 0.8mm; }
+
+img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 72mm;
+  object-fit: contain;
+  margin: 2mm auto;
+}
+
+.figure-row {
+  display: flex;
+  gap: var(--row-gap);
+  align-items: flex-start;
+  margin: 2mm 0 3mm;
+}
+
+.figure-row > * { flex: 1 1 0; min-width: 0; margin: 0; }
+.figure-row img { width: 100%; max-height: 65mm; margin: 0 auto; }
+.caption { color: var(--muted); font-size: var(--caption-size); line-height: var(--caption-line-height); margin-top: 1mm; }
+
+.formula, .example, .definition, .note {
+  margin: var(--component-gap) 0;
+  border-radius: var(--box-radius);
+  padding: var(--box-padding);
+  break-inside: avoid;
+}
+.formula, .example { background: var(--formula); }
+.definition { background: var(--definition); }
+.note { background: var(--note); }
+
+.box-title { color: var(--burgundy); font-weight: 700; margin-bottom: 1mm; }
+
+.formula {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 0.2fr);
+  gap: 2mm;
+  align-items: center;
+}
+.formula .formula-label { color: var(--muted); font-size: 10pt; }
+.formula .formula-unit { color: var(--burgundy); font-weight: 700; text-align: right; }
+.formula .formula-expression { color: var(--burgundy); font-size: var(--formula-size); text-align: center; }
+.formula p { margin: 0; }
+
+math[display="block"] {
+  display: block;
+  color: var(--burgundy);
+  text-align: center;
+  font-size: var(--formula-size);
+  margin: 1.2mm auto 2mm;
+}
+.formula math[display="block"] { margin: 0; }
+.example math[display="block"] { font-size: 14pt; }
+
+.check { margin-top: 1.5mm; color: var(--ink); font-size: 10.5pt; }
+.check::before { content: "Tarkistus: "; color: var(--burgundy); font-weight: 700; }
+
+.exercise {
+  position: relative;
+  padding: var(--exercise-gap) 0 var(--exercise-gap) var(--exercise-number-width);
+  border-bottom: var(--exercise-rule) solid var(--rule);
+  break-inside: avoid;
+}
+.exercise:first-of-type { padding-top: 0; }
+.exercise:last-of-type { border-bottom: 0; }
+.exercise::before {
+  counter-increment: exercise;
+  content: counter(exercise) ".";
+  position: absolute;
+  top: var(--exercise-gap);
+  left: 0;
+  color: var(--burgundy);
+  font-weight: 700;
+}
+
+.exercise img { max-height: 63mm; }
+.exercise .figure-row img { max-height: 62mm; }
+
+.continuation { margin-bottom: 4mm; }
+.continuation + h1 {
+  border-top: var(--heading-rule-thickness) solid var(--burgundy);
+  padding-top: 3mm;
+  font-size: 18pt;
+}
+.continuation + h1::after { display: none; }
+
+.folio {
+  position: absolute;
+  bottom: var(--footer-offset);
+  left: var(--outside);
+  right: var(--outside);
+  color: var(--burgundy);
+  font-size: 9pt;
+}
+.spread .page.practice .folio,
+.single-page .page.practice .folio {
+  text-align: right;
+}
+
+@media print {
+  html, body { background: #fff; }
+  .spread, .single-page { margin: 0; break-after: page; }
+  .spread:last-child, .single-page:last-child { break-after: auto; }
+}

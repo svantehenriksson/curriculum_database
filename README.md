@@ -61,3 +61,11 @@ python scripts/mvp_pipeline.py parse-json \
 ```bash
 .\.venv\Scripts\python.exe scripts/cluster_math_topics_pass3.py
 ```
+
+### TAJUA engine setup (uses `.venv`)
+
+```bash
+.\.venv\Scripts\python.exe -m pip install PyYAML lxml pypandoc_binary
+set PYTHONPATH=tajua-engine\src
+.\.venv\Scripts\python.exe -m tajua_engine --manifest tajua-reference/manifest.yaml --out tajua-engine/output
+```
