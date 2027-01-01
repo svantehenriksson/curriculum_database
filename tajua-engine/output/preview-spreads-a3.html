@@ -1,0 +1,542 @@
+<!doctype html><html lang='fi'><head><meta charset='utf-8'><title>TAJUA! — toimituksellinen prototyyppi</title><style>:root{--page-width:210mm;--page-height:297mm;--inside:13mm;--outside:12mm;--top:11mm;--bottom:14mm;--baseline:1.5mm;--column-gap:3mm;--footer-offset:7mm;--body-family:Lato, Arial, sans-serif;--body-size:11.5pt;--body-line-height:1.26;--heading-size:22pt;--heading-weight:700;--section-size:14pt;--exercise-heading-size:12pt;--formula-size:16pt;--caption-size:9.5pt;--caption-line-height:1.2;--ink:#222126;--burgundy:#620d3c;--muted:#676568;--rule:#d9d4d7;--definition:#f5f1ee;--formula:#f1f5f6;--note:#edf3f5;--diagram-fill:#f8eab9;--diagram-stroke:#a7864b;--white:#ffffff;--heading-rule-width:100mm;--heading-rule-thickness:0.6pt;--component-gap:3mm;--box-padding:3mm;--box-radius:2mm;--row-gap:3mm;--exercise-rule:0.5pt;--exercise-number-width:7mm;--exercise-gap:2.5mm;--image-max-width:100%;}@font-face { font-family:Lato; src:url("../../tajua-reference/assets/fonts/Lato_400Regular.ttf") format("truetype"); font-style:normal; font-weight:400; }
+@font-face { font-family:Lato; src:url("../../tajua-reference/assets/fonts/Lato_700Bold.ttf") format("truetype"); font-style:normal; font-weight:700; }
+@font-face { font-family:Lato; src:url("../../tajua-reference/assets/fonts/Lato_400Regular_Italic.ttf") format("truetype"); font-style:italic; font-weight:400; }
+@font-face { font-family:Lato; src:url("../../tajua-reference/assets/fonts/Lato_700Bold_Italic.ttf") format("truetype"); font-style:italic; font-weight:700; }
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font-family: var(--body-family);
+  font-size: var(--body-size);
+  line-height: var(--body-line-height);
+}
+body { background: #ececec; }
+
+.spread {
+  display: flex;
+  width: calc(2 * var(--page-width));
+  height: var(--page-height);
+  margin: 8mm auto;
+  background: var(--white);
+  break-inside: avoid;
+}
+
+.single-page {
+  width: var(--page-width);
+  height: var(--page-height);
+  margin: 8mm auto;
+  background: var(--white);
+  break-inside: avoid;
+}
+
+.page {
+  position: relative;
+  width: var(--page-width);
+  height: var(--page-height);
+  padding: var(--top) var(--inside) var(--bottom) var(--outside);
+  counter-reset: exercise;
+  overflow: hidden;
+}
+
+.spread .page.theory { border-right: 0.35pt solid var(--rule); }
+
+.page h1 {
+  color: var(--burgundy);
+  font-size: var(--heading-size);
+  font-weight: var(--heading-weight);
+  line-height: 1.14;
+  margin: 0 0 4mm;
+}
+
+.page h1::after {
+  display: block;
+  content: "";
+  height: var(--heading-rule-thickness);
+  width: min(100%, var(--heading-rule-width));
+  background: var(--burgundy);
+  margin-top: 1.5mm;
+}
+
+h2 {
+  color: var(--burgundy);
+  font-size: var(--section-size);
+  line-height: 1.16;
+  margin: 0 0 2mm;
+}
+
+h3 {
+  margin: 0 0 1.4mm;
+  font-size: var(--exercise-heading-size);
+  line-height: 1.18;
+}
+
+p { margin: 0 0 2mm; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 0 0 2mm; padding-left: 5mm; }
+li { margin-bottom: 0.8mm; }
+
+img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 72mm;
+  object-fit: contain;
+  margin: 2mm auto;
+}
+
+.figure-row {
+  display: flex;
+  gap: var(--row-gap);
+  align-items: flex-start;
+  margin: 2mm 0 3mm;
+}
+
+.figure-row > * { flex: 1 1 0; min-width: 0; margin: 0; }
+.figure-row img { width: 100%; max-height: 65mm; margin: 0 auto; }
+.caption { color: var(--muted); font-size: var(--caption-size); line-height: var(--caption-line-height); margin-top: 1mm; }
+
+.formula, .example, .definition, .note {
+  margin: var(--component-gap) 0;
+  border-radius: var(--box-radius);
+  padding: var(--box-padding);
+  break-inside: avoid;
+}
+.formula, .example { background: var(--formula); }
+.definition { background: var(--definition); }
+.note { background: var(--note); }
+
+.box-title { color: var(--burgundy); font-weight: 700; margin-bottom: 1mm; }
+
+.formula {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 0.2fr);
+  gap: 2mm;
+  align-items: center;
+}
+.formula .formula-label { color: var(--muted); font-size: 10pt; }
+.formula .formula-unit { color: var(--burgundy); font-weight: 700; text-align: right; }
+.formula .formula-expression { color: var(--burgundy); font-size: var(--formula-size); text-align: center; }
+.formula p { margin: 0; }
+
+math[display="block"] {
+  display: block;
+  color: var(--burgundy);
+  text-align: center;
+  font-size: var(--formula-size);
+  margin: 1.2mm auto 2mm;
+}
+.formula math[display="block"] { margin: 0; }
+.example math[display="block"] { font-size: 14pt; }
+
+.check { margin-top: 1.5mm; color: var(--ink); font-size: 10.5pt; }
+.check::before { content: "Tarkistus: "; color: var(--burgundy); font-weight: 700; }
+
+.exercise {
+  position: relative;
+  padding: var(--exercise-gap) 0 var(--exercise-gap) var(--exercise-number-width);
+  border-bottom: var(--exercise-rule) solid var(--rule);
+  break-inside: avoid;
+}
+.exercise:first-of-type { padding-top: 0; }
+.exercise:last-of-type { border-bottom: 0; }
+.exercise::before {
+  counter-increment: exercise;
+  content: counter(exercise) ".";
+  position: absolute;
+  top: var(--exercise-gap);
+  left: 0;
+  color: var(--burgundy);
+  font-weight: 700;
+}
+
+.exercise img { max-height: 63mm; }
+.exercise .figure-row img { max-height: 62mm; }
+
+.continuation { margin-bottom: 4mm; }
+.continuation + h1 {
+  border-top: var(--heading-rule-thickness) solid var(--burgundy);
+  padding-top: 3mm;
+  font-size: 18pt;
+}
+.continuation + h1::after { display: none; }
+
+.folio {
+  position: absolute;
+  bottom: var(--footer-offset);
+  left: var(--outside);
+  right: var(--outside);
+  color: var(--burgundy);
+  font-size: 9pt;
+}
+.spread .page.practice .folio,
+.single-page .page.practice .folio {
+  text-align: right;
+}
+
+@media print {
+  html, body { background: #fff; }
+  .spread, .single-page { margin: 0; break-after: page; }
+  .spread:last-child, .single-page:last-child { break-after: auto; }
+}
+
+@page{size:420mm 297mm;margin:0;}</style></head><body><section class="spread" data-spread-id="01-lausekkeet"><section id="page-2" class="page theory">
+<h1>Lausekkeet ja muuttujat</h1>
+<p><strong>Jaska on pullonkerÃ¤Ã¤jÃ¤.</strong> Tutustutaan Jaskaan ja hÃ¤nen tienesteihinsÃ¤.</p>
+<div class="figure-row">
+<div class="figure">
+<figure>
+<img src="../assets/jaska-stadion.png" style="width:100.0%" alt="Jaska stadionilla kerÃ¤Ã¤mÃ¤ssÃ¤ tÃ¶lkkejÃ¤">
+<figcaption aria-hidden="true">Jaska stadionilla kerÃ¤Ã¤mÃ¤ssÃ¤ tÃ¶lkkejÃ¤</figcaption>
+</figure>
+</div>
+<div class="figure soft">
+<figure>
+<img src="../assets/pullopantit-reference.png" style="width:100.0%" alt="Esimerkin pullopantit">
+<figcaption aria-hidden="true">Esimerkin pullopantit</figcaption>
+</figure>
+<div class="caption">
+<p>EsimerkissÃ¤ kÃ¤ytetÃ¤Ã¤n kuvan panttihintoja.</p>
+</div>
+</div>
+</div>
+<p>Nuorten SuomiÂ–Brasilia-ottelussa Olympiastadionilla myydÃ¤Ã¤n tÃ¶lkkejÃ¤. Jaska on kerÃ¤nnyt monta muovikassillista tÃ¶lkkejÃ¤. Kuinka paljon Jaska saa, kun hÃ¤n palauttaa ne?</p>
+<p>Emme tiedÃ¤ tarkalleen, kuinka monta tÃ¶lkkiÃ¤ Jaskalla on. MerkitÃ¤Ã¤n niiden mÃ¤Ã¤rÃ¤Ã¤ <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>:llÃ¤. YhdestÃ¤ tÃ¶lkistÃ¤ saa 0,15 euroa.</p>
+<div class="formula">
+<div class="formula-label">Jaska saa</div><div class="formula-expression"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>15</mn><mo>â‹…</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">0{,}15\cdot x</annotation></semantics></math></p>
+</div><div class="formula-unit">Â€</div></div>
+<div class="example">
+<div class="box-title">Kokeillaan eri tÃ¶lkkimÃ¤Ã¤riÃ¤</div><ul>
+<li>100 tÃ¶lkkiÃ¤: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>â‹…</mo><mn>0</mn><mo>,</mo><mn>15</mn><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">100\cdot 0{,}15=15</annotation></semantics></math> Â€</li>
+<li>200 tÃ¶lkkiÃ¤: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>â‹…</mo><mn>0</mn><mo>,</mo><mn>15</mn><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">200\cdot 0{,}15=30</annotation></semantics></math> Â€</li>
+<li>300 tÃ¶lkkiÃ¤: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>300</mn><mo>â‹…</mo><mn>0</mn><mo>,</mo><mn>15</mn><mo>=</mo><mn>45</mn></mrow><annotation encoding="application/x-tex">300\cdot 0{,}15=45</annotation></semantics></math> Â€</li>
+</ul>
+<div class="check">
+<p>Kun tÃ¶lkkimÃ¤Ã¤rÃ¤ kaksinkertaistuu, myÃ¶s panttiraha kaksinkertaistuu.</p>
+</div>
+</div>
+<div class="definition">
+<div class="box-title">Muuttuja ja lauseke</div><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> on muuttuja: tÃ¤ssÃ¤ se tarkoittaa tÃ¶lkkien mÃ¤Ã¤rÃ¤Ã¤. Lausekkeeseen <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>15</mn><mo>â‹…</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">0{,}15\cdot x</annotation></semantics></math> voi sijoittaa eri tÃ¶lkkimÃ¤Ã¤riÃ¤. Lausekkeen arvo kertoo silloin panttirahan euroina.</p>
+</div>
+<div class="folio">2</div></section>
+<section id="page-3" class="page practice">
+<h1>Kokeile itse</h1>
+<div id="lauseke-1" class="exercise" data-difficulty="1">
+<p>Paljonko Jaska olisi saanut, jos hÃ¤nellÃ¤ olisi ollut 200 tÃ¶lkin sijaan 200 pientÃ¤ muovipulloa? Pienen muovipullon pantti on esimerkissÃ¤ 0,10 Â€.</p>
+</div>
+<div id="lauseke-2" class="exercise" data-difficulty="1">
+<p>Jaska kÃ¤velee 5 kilometriÃ¤ tunnissa.</p>
+<ol type="a">
+<li><p>Muodosta lauseke matkalle, jonka Jaska kÃ¤velee <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> tunnissa.</p></li>
+<li><p>Sijoita lausekkeeseen vuorotellen <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x=0{,}5</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math> ja <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=2</annotation></semantics></math>.</p></li>
+</ol>
+</div>
+<div id="lauseke-3" class="exercise" data-difficulty="2">
+<h3 id="pyÃ¶rÃ¤ily">PyÃ¶rÃ¤ily</h3>
+<div class="figure-row">
+<div class="figure soft">
+<figure>
+<img src="../assets/cycling-time-reference.png" style="width:100.0%" alt="Jaska pyÃ¶rÃ¤ilee eri aikoja samalla nopeudella">
+<figcaption aria-hidden="true">Jaska pyÃ¶rÃ¤ilee eri aikoja samalla nopeudella</figcaption>
+</figure>
+<div class="caption">
+<p>Eri ajat, sama nopeus.</p>
+</div>
+</div>
+<div class="figure soft">
+<figure>
+<img src="../assets/cycling-speed-reference.png" style="width:100.0%" alt="Jaska pyÃ¶rÃ¤ilee saman ajan eri nopeuksilla">
+<figcaption aria-hidden="true">Jaska pyÃ¶rÃ¤ilee saman ajan eri nopeuksilla</figcaption>
+</figure>
+<div class="caption">
+<p>Sama aika, eri nopeudet.</p>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>Jos Jaska pyÃ¶rÃ¤ilee 20 km/h, kuinka kauas hÃ¤n ehtii <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> tunnissa?</p></li>
+<li><p>Jos hÃ¤n pyÃ¶rÃ¤ilee <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> km/h, kuinka kauas hÃ¤n ehtii kahdessa tunnissa?</p></li>
+<li><p>Sijoita kumpaankin lausekkeeseen kolme sopivaa arvoa.</p></li>
+<li><p>Miksi todellinen matka voi poiketa laskemastasi matkasta?</p></li>
+</ol>
+</div>
+<div class="folio">3</div></section>
+</section><section class="spread" data-spread-id="02-vakiotermi"><section id="page-4" class="page theory">
+<h1>Muuttuja ja vakiotermi</h1>
+<p><strong>Jaska saa rahaa pulloista, mutta hÃ¤nellÃ¤ voi olla myÃ¶s kuluja.</strong></p>
+<figure>
+<img src="../assets/jaska-bike-storage.png" style="width:70.0%" alt="Jaska huomaa polkupyÃ¶rÃ¤n tyhjÃ¤n renkaan">
+<figcaption aria-hidden="true">Jaska huomaa polkupyÃ¶rÃ¤n tyhjÃ¤n renkaan</figcaption>
+</figure>
+<p>Jaska asuu Maunulassa, 6 kilometrin pÃ¤Ã¤ssÃ¤ Olympiastadionista. HÃ¤n oli lÃ¤hdÃ¶ssÃ¤ kerÃ¤Ã¤mÃ¤Ã¤n pulloja, mutta huomasi pyÃ¶rÃ¤nsÃ¤ eturenkaan olevan tyhjÃ¤. NiinpÃ¤ hÃ¤n kulkee bussilla.</p>
+<p>Oletetaan, ettÃ¤ yksi bussilippu maksaa 1,40 Â€. Jaska tarvitsee meno- ja paluumatkalle omat liput. Kulut ovat yhteensÃ¤ <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>â‹…</mo><mn>1</mn><mo>,</mo><mn>40</mn><mo>=</mo><mn>2</mn><mo>,</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">2\cdot 1{,}40=2{,}80</annotation></semantics></math> euroa.</p>
+<p>Jos Jaska kerÃ¤Ã¤ <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> tÃ¶lkkiÃ¤, hÃ¤nen nettotulonsa ovat:</p>
+<div class="formula">
+<div class="formula-label">Jaska tienaa</div><div class="formula-expression"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>15</mn><mo>â‹…</mo><mi>x</mi><mo>âˆ’</mo><mn>2</mn><mo>,</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">0{,}15\cdot x-2{,}80</annotation></semantics></math></p>
+</div><div class="formula-unit">Â€</div></div>
+<div class="example">
+<div class="box-title">Paljonko jÃ¤Ã¤ kÃ¤teen?</div><ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">x=100</annotation></semantics></math>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>âˆ’</mo><mn>2</mn><mo>,</mo><mn>80</mn><mo>=</mo><mn>12</mn><mo>,</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">15-2{,}80=12{,}20</annotation></semantics></math> Â€</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">x=200</annotation></semantics></math>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mo>âˆ’</mo><mn>2</mn><mo>,</mo><mn>80</mn><mo>=</mo><mn>27</mn><mo>,</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">30-2{,}80=27{,}20</annotation></semantics></math> Â€</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">x=300</annotation></semantics></math>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>45</mn><mo>âˆ’</mo><mn>2</mn><mo>,</mo><mn>80</mn><mo>=</mo><mn>42</mn><mo>,</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">45-2{,}80=42{,}20</annotation></semantics></math> Â€</li>
+</ul>
+<div class="check">
+<p>Jokaisesta ylimÃ¤Ã¤rÃ¤isestÃ¤ tÃ¶lkistÃ¤ saa edelleen 0,15 Â€. Bussikulut eivÃ¤t muutu.</p>
+</div>
+</div>
+<div class="definition">
+<div class="box-title">Vakiotermi</div><p>Lausekkeessa <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>15</mn><mi>x</mi><mo>âˆ’</mo><mn>2</mn><mo>,</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">0{,}15x-2{,}80</annotation></semantics></math> termi <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>âˆ’</mi><mn>2</mn><mo>,</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">-2{,}80</annotation></semantics></math> on vakiotermi. Sen arvo ei riipu muuttujan <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> arvosta.</p>
+</div>
+<div class="note">
+<div class="box-title">Pohdi</div><p>Miten lauseke muuttuisi, jos Jaska maksaisi bussilippujen lisÃ¤ksi 10 Â€ ottelulipusta?</p>
+</div>
+<div class="folio">4</div></section>
+<section id="page-5" class="page practice">
+<h1>Kokeile itse</h1>
+<div id="vakiotermi-1" class="exercise" data-difficulty="1">
+<p>Kuinka paljon Jaskalle jÃ¤isi rahaa, jos hÃ¤n kerÃ¤isi <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> pientÃ¤ muovipulloa, joista saa 0,10 Â€ kappale? Oleta, ettÃ¤ bussiliput maksavat yhteensÃ¤ 2,80 Â€.</p>
+</div>
+<div id="vakiotermi-2" class="exercise" data-difficulty="1">
+<p>Jaska kÃ¤velee yhden kilometrin 12 minuutissa.</p>
+<ol type="a">
+<li><p>Kuinka monta minuuttia kuluu <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> kilometrin kÃ¤velyyn?</p></li>
+<li><p>Kuinka kauan viiden kilometrin kÃ¤vely kestÃ¤Ã¤? MikÃ¤ on Jaskan nopeus kilometreinÃ¤ tunnissa?</p></li>
+</ol>
+</div>
+<div id="vakiotermi-3" class="exercise" data-difficulty="2">
+<h3 id="pyÃ¶rÃ¤llÃ¤-perille">PyÃ¶rÃ¤llÃ¤ perille</h3>
+<p>Jaska pyÃ¶rÃ¤ilee 20 km/h. Yhteen kilometriin kuluu siis <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mi>/</mi><mn>20</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">60/20=3</annotation></semantics></math> minuuttia. LisÃ¤ksi pyÃ¶rÃ¤n hakemiseen kuluu 2 minuuttia sekÃ¤ lukitsemiseen ja kÃ¤velyyn perillÃ¤ 3 minuuttia.</p>
+<figure>
+<img src="../assets/bike-trip-reference.png" style="width:100.0%" alt="PyÃ¶rÃ¤matkan vaiheet">
+<figcaption aria-hidden="true">PyÃ¶rÃ¤matkan vaiheet</figcaption>
+</figure>
+<ol type="a">
+<li><p>Muodosta lauseke kokonaisajalle, kun matka on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> kilometriÃ¤.</p></li>
+<li><p>Laske kokonaisaika kuuden kilometrin matkalle.</p></li>
+<li><p>Ottelu alkaa klo 18.00. Milloin Jaskan on lÃ¤hdettÃ¤vÃ¤, jotta hÃ¤n on paikalla 10 minuuttia ennen ottelua?</p></li>
+</ol>
+</div>
+<div class="folio">5</div></section>
+</section><section class="spread" data-spread-id="03-yhtalo"><section id="page-6" class="page theory">
+<h1>YhtÃ¤lÃ¶n ratkaiseminen</h1>
+<figure>
+<img src="../assets/jaska-linnanmaki.png" style="width:72.0%" alt="Jaska pyÃ¶rÃ¤ilee LinnanmÃ¤en lÃ¤hellÃ¤">
+<figcaption aria-hidden="true">Jaska pyÃ¶rÃ¤ilee LinnanmÃ¤en lÃ¤hellÃ¤</figcaption>
+</figure>
+<p>Jaska kerÃ¤si SuomiÂ–Brasilia-ottelusta 272 tÃ¶lkkiÃ¤. HÃ¤nelle jÃ¤i bussilippujen jÃ¤lkeen:</p>
+<div class="formula">
+<div class="formula-label">Nettotulot</div><div class="formula-expression"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>15</mn><mo>â‹…</mo><mn>272</mn><mo>âˆ’</mo><mn>2</mn><mo>,</mo><mn>80</mn><mo>=</mo><mn>38</mn></mrow><annotation encoding="application/x-tex">0{,}15\cdot272-2{,}80=38</annotation></semantics></math></p>
+</div><div class="formula-unit">Â€</div></div>
+<p>Jaska haluaa ostaa LinnanmÃ¤en rannekkeen, joka tÃ¤ssÃ¤ esimerkissÃ¤ maksaa 53 Â€. Montako tÃ¶lkkiÃ¤ hÃ¤nen on kerÃ¤ttÃ¤vÃ¤ seuraavassa tapahtumassa saadakseen puuttuvat rahat?</p>
+<p>Jaskan isÃ¤ on korjannut pyÃ¶rÃ¤n renkaan. Seuraavalla kerralla bussikuluja ei tule, joten tienestit ovat <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>15</mn><mo>â‹…</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">0{,}15\cdot x</annotation></semantics></math> euroa.</p>
+<p>Jaskalta puuttuu <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>53</mn><mo>âˆ’</mo><mn>38</mn><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">53-38=15</annotation></semantics></math> euroa. Nyt haluamme tietÃ¤Ã¤, millÃ¤ luvulla <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> lausekkeen arvo on 15.</p>
+<div class="formula">
+<div class="formula-label">Muodostetaan yhtÃ¤lÃ¶</div><div class="formula-expression"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>15</mn><mo>â‹…</mo><mi>x</mi><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">0{,}15\cdot x=15</annotation></semantics></math></p>
+</div><div class="formula-unit"></div></div>
+<div class="definition">
+<div class="box-title">YhtÃ¤lÃ¶</div><p>YhtÃ¤lÃ¶ ilmaisee, ettÃ¤ kaksi lauseketta ovat yhtÃ¤ suuret. YhtÃ¤lÃ¶n ratkaiseminen tarkoittaa kaikkien sellaisten tuntemattoman arvojen etsimistÃ¤, joilla yhtÃ¤lÃ¶ on tosi.</p>
+</div>
+<div class="folio">6</div></section>
+<div class="page practice" id="page-7">
+<section id="ratkaistaan-yhtÃ¤lÃ¶" class="continuation">
+<h2>Ratkaistaan yhtÃ¤lÃ¶</h2>
+<p>YhtÃ¤lÃ¶n molemmat puolet jaetaan samalla nollasta poikkeavalla luvulla.</p>
+<div class="example">
+<div class="box-title">Kuinka monta tÃ¶lkkiÃ¤?</div><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mn>0</mn><mo>,</mo><mn>15</mn><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>15</mn></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mi>âˆ£</mi><mspace width="0.167em"></mspace><mi>/</mi><mn>0</mn><mo>,</mo><mn>15</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>15</mn><mi>/</mi><mn>0</mn><mo>,</mo><mn>15</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>100</mn></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+0{,}15x&amp;=15 &amp;&amp;\mid\,/0{,}15\\
+x&amp;=15/0{,}15\\
+x&amp;=100
+\end{aligned}</annotation></semantics></math></p>
+<div class="check">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>15</mn><mo>â‹…</mo><mn>100</mn><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">0{,}15\cdot100=15</annotation></semantics></math>. Jaska tarvitsee 100 tÃ¶lkkiÃ¤.</p>
+</div>
+</div>
+<p>Pystyviiva kertoo, mikÃ¤ laskutoimitus tehdÃ¤Ã¤n yhtÃ¤lÃ¶n molemmille puolille. TÃ¤ssÃ¤ jaetaan luvulla 0,15.</p>
+<p>Saman voi pÃ¤Ã¤tellÃ¤ sanallisesti. Jaa puuttuva rahamÃ¤Ã¤rÃ¤ yhden tÃ¶lkin pantilla:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>15</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal"></mtext></mrow><mrow><mn>0</mn><mo>,</mo><mn>15</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">/tÃ¶lkki</mtext></mrow></mfrac><mo>=</mo><mn>100</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">tÃ¶lkkiÃ¤</mtext></mrow><annotation encoding="application/x-tex">\frac{15\ \text{}}{0{,}15\ \text{/tÃ¶lkki}}=100\ \text{tÃ¶lkkiÃ¤}</annotation></semantics></math></p>
+<div class="note">
+<p>Jos jakaminen yhtÃ¤ pienemmÃ¤llÃ¤ luvulla tuntuu hankalalta, seuraavassa luvussa harjoitellaan yksinkertaisempia yhtÃ¤lÃ¶itÃ¤.</p>
+</div>
+</section>
+<h1 id="kokeile-itse">Kokeile itse</h1>
+<div id="yhtalo-1" class="exercise" data-difficulty="1">
+<p>Yhteen muovikassiin mahtuu 40 tÃ¶lkkiÃ¤. Montako kassia tarvitaan 200 tÃ¶lkille? Muodosta yhtÃ¤lÃ¶ ja ratkaise se.</p>
+</div>
+<div id="yhtalo-2" class="exercise" data-difficulty="2">
+<p>Miksi myÃ¶s yhtÃ¤lÃ¶ <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>15</mn><mi>x</mi><mo>+</mo><mn>38</mn><mo>=</mo><mn>53</mn></mrow><annotation encoding="application/x-tex">0{,}15x+38=53</annotation></semantics></math> kuvaa Jaskan ongelmaa? MitÃ¤ kukin luku tarkoittaa?</p>
+</div>
+<div class="folio">7</div></div>
+</section><section class="spread" data-spread-id="04-abstrakti"><section id="page-8" class="page theory">
+<h1>YhtÃ¤lÃ¶n abstrakti ratkaisu</h1>
+<p>YhtÃ¤lÃ¶n ratkaiseminen on hyÃ¶dyllistÃ¤ myÃ¶s silloin, kun emme vielÃ¤ tiedÃ¤, mitÃ¤ tuntematon <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> tarkoittaa. Tarkastellaan samaa yhtÃ¤lÃ¶Ã¤ eri tilanteissa:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>â‹…</mo><mi>x</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">5\cdot x=20</annotation></semantics></math></p>
+<p>Montako viiden euron seteliÃ¤ vastaa yhtÃ¤ 20 euron seteliÃ¤?</p>
+<figure>
+<img src="../assets/equation-money.png" style="width:67.0%" alt="Viiden euron setelit ja 20 euroa">
+<figcaption aria-hidden="true">Viiden euron setelit ja 20 euroa</figcaption>
+</figure>
+<p>Montako 5 kg:n painoa vastaa 20 kg:aa?</p>
+<figure>
+<img src="../assets/equation-weights.png" style="width:38.0%" alt="Vaaka ja painot">
+<figcaption aria-hidden="true">Vaaka ja painot</figcaption>
+</figure>
+<p>MikÃ¤ luku tulee kertoa viidellÃ¤, jotta saadaan 20?</p>
+<figure>
+<img src="../assets/equation-boxes.png" style="width:67.0%" alt="Viisi yhtÃ¤ suurta tuntematonta lukua">
+<figcaption aria-hidden="true">Viisi yhtÃ¤ suurta tuntematonta lukua</figcaption>
+</figure>
+<p><strong>Sama yhtÃ¤lÃ¶ voi kuvata monia eri tilanteita.</strong></p>
+<div class="example">
+<div class="box-title">Ratkaistaan yhtÃ¤lÃ¶</div><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mn>5</mn><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>20</mn></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mi>âˆ£</mi><mspace width="0.167em"></mspace><mi>/</mi><mn>5</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>4</mn></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+5x&amp;=20 &amp;&amp;\mid\,/5\\
+x&amp;=4
+\end{aligned}</annotation></semantics></math></p>
+<div class="check">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>â‹…</mo><mn>4</mn><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">5\cdot4=20</annotation></semantics></math>.</p>
+</div>
+</div>
+<p>Kun kaksi lukua ovat yhtÃ¤ suuret, ne ovat yhtÃ¤ suuret myÃ¶s jaettaessa molemmat samalla nollasta poikkeavalla luvulla. NÃ¤in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> jÃ¤i yksin vasemmalle puolelle.</p>
+<div class="folio">8</div></section>
+<div class="page practice" id="page-9">
+<section id="hieman-edistyneempi-yhtÃ¤lÃ¶" class="continuation">
+<h2>Hieman edistyneempi yhtÃ¤lÃ¶</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>x</mi><mo>âˆ’</mo><mn>4</mn><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">5x-4=16</annotation></semantics></math></p>
+<p>Se voi tarkoittaa esimerkiksi: montako viiden euron kirjaa Jaskan tÃ¤ytyy myydÃ¤ kirpputorilla, jotta neljÃ¤n euron pÃ¶ytÃ¤maksun jÃ¤lkeen jÃ¤Ã¤ 16 euroa?</p>
+<div class="example">
+<div class="box-title">Ratkaisu</div><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mn>5</mn><mi>x</mi><mo>âˆ’</mo><mn>4</mn></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>16</mn></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mi>âˆ£</mi><mspace width="0.167em"></mspace><mo>+</mo><mn>4</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mn>5</mn><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>20</mn></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mi>âˆ£</mi><mspace width="0.167em"></mspace><mi>/</mi><mn>5</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>4</mn></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+5x-4&amp;=16 &amp;&amp;\mid\,+4\\
+5x&amp;=20 &amp;&amp;\mid\,/5\\
+x&amp;=4
+\end{aligned}</annotation></semantics></math></p>
+<div class="check">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>â‹…</mo><mn>4</mn><mo>âˆ’</mo><mn>4</mn><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">5\cdot4-4=16</annotation></semantics></math>.</p>
+</div>
+</div>
+<p>Ensin lisÃ¤tÃ¤Ã¤n molemmille puolille 4. Sitten jaetaan molemmat puolet viidellÃ¤.</p>
+</section>
+<h1 id="kokeile-itse">Kokeile itse</h1>
+<div id="abstrakti-1" class="exercise" data-difficulty="1">
+<p>Ratkaise <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<ol type="a">
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">2x=10</annotation></semantics></math></p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>âˆ’</mo><mn>2</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x-2=3</annotation></semantics></math></p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>x</mi><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">8x=16</annotation></semantics></math></p></li>
+</ol>
+</div>
+<div id="abstrakti-2" class="exercise" data-difficulty="2">
+<p>Ratkaise <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<ol type="a">
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">2x+1=5</annotation></semantics></math></p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>x</mi><mo>âˆ’</mo><mn>3</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">5x-3=7</annotation></semantics></math></p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">0{,}5x+3=4</annotation></semantics></math></p></li>
+</ol>
+</div>
+<div id="abstrakti-3" class="exercise" data-difficulty="3">
+<p>Miksi esimerkissÃ¤ <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>x</mi><mo>âˆ’</mo><mn>4</mn><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">5x-4=16</annotation></semantics></math> on kÃ¤tevÃ¤Ã¤ lisÃ¤tÃ¤ ensin 4 sen sijaan, ettÃ¤ aloittaisi jakamalla viidellÃ¤? Voiko myÃ¶s jakamalla pÃ¤Ã¤stÃ¤ oikeaan tulokseen?</p>
+</div>
+<div class="note">
+<div class="box-title">Muista</div><p>YhtÃ¤lÃ¶n ratkaisujoukko sÃ¤ilyy, kun molemmille puolille lisÃ¤tÃ¤Ã¤n tai niiltÃ¤ vÃ¤hennetÃ¤Ã¤n sama luku tai molemmat kerrotaan tai jaetaan samalla nollasta poikkeavalla luvulla.</p>
+</div>
+<div class="folio">9</div></div>
+</section><section class="spread" data-spread-id="05-kolmio"><section id="page-10" class="page theory">
+<h1>Kolmio</h1>
+<p>Laura on kÃ¤ymÃ¤ssÃ¤ mummolassa. Pihalla kasvaa valtavan korkea mÃ¤nty. Laura miettii, voisiko mÃ¤nty kaatuessaan osua taloon. MÃ¤nnyn tyvestÃ¤ on seinÃ¤Ã¤n 18 metriÃ¤. <strong>Kuinka puun korkeuden voisi selvittÃ¤Ã¤ kiipeÃ¤mÃ¤ttÃ¤ puuhun?</strong></p>
+<div class="figure-row">
+<div class="figure">
+<figure>
+<img src="../assets/laura-garden.jpg" style="width:100.0%" alt="Laura mummolan pihalla">
+<figcaption aria-hidden="true">Laura mummolan pihalla</figcaption>
+</figure>
+</div>
+<div class="figure">
+<figure>
+<img src="../assets/laura-measuring.jpg" style="width:100.0%" alt="Laura ja pikkuveli mittaavat varjoa">
+<figcaption aria-hidden="true">Laura ja pikkuveli mittaavat varjoa</figcaption>
+</figure>
+</div>
+</div>
+<p>Laura ja hÃ¤nen pikkuveljensÃ¤ mittaavat mÃ¤nnyn varjon pituudeksi 20 m ja Lauran varjon pituudeksi 2 m. Laura on 1,6 m pitkÃ¤.</p>
+<p>AuringonsÃ¤teet ovat kÃ¤ytÃ¤nnÃ¶ssÃ¤ yhdensuuntaisia. Kun Laura ja puu ovat pystysuorassa ja maanpinta on vaakasuora, niistÃ¤ ja varjoista muodostuu kaksi yhdenmuotoista kolmiota.</p>
+<figure>
+<img src="../assets/laura-shadows.svg" style="width:100.0%" alt="Varjokolmiot: samanmuotoiset ja samansuuntaiset">
+<figcaption aria-hidden="true">Varjokolmiot: samanmuotoiset ja samansuuntaiset</figcaption>
+</figure>
+<p>Varjojen pituuksien suhde on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>:</mo><mn>2</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">20:2=10</annotation></semantics></math>. MÃ¤nty on siis kymmenen kertaa niin korkea kuin Laura.</p>
+<div class="formula">
+<div class="formula-label">MÃ¤nnyn korkeus</div><div class="formula-expression"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>â‹…</mo><mn>1</mn><mo>,</mo><mn>6</mn><mo>=</mo><mn>16</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">10\cdot 1{,}6=16\ \text{m}</annotation></semantics></math></p>
+</div><div class="formula-unit"></div></div>
+<p>MÃ¤nty on mallin mukaan 16 metriÃ¤ korkea. Jos se kaatuisi tyvestÃ¤Ã¤n jÃ¤ykkÃ¤nÃ¤ suoraan taloa kohti tasaisella maalla, sen latva ei yltÃ¤isi seinÃ¤Ã¤n.</p>
+<div class="definition">
+<div class="box-title">Kolmio ja yhdenmuotoisuus</div><p>Kolmiolla on kolme sivua, kolme kÃ¤rkeÃ¤ ja kolme kulmaa. Yhdenmuotoisten kolmioiden vastinkulmat ovat yhtÃ¤ suuret ja vastinsivujen pituuksien suhteet ovat samat.</p>
+</div>
+<div class="folio">10</div></section>
+<section id="page-11" class="page practice">
+<h1>Kokeile itse</h1>
+<div id="kolmio-1" class="exercise" data-difficulty="1">
+<h3 id="yhdenmuotoiset-kolmiot">Yhdenmuotoiset kolmiot</h3>
+<p>Kunkin kohdan kolmiot ovat yhdenmuotoisia. Laske puuttuvan sivun pituus.</p>
+<figure>
+<img src="../assets/similar-triangles.svg" style="width:100.0%" alt="Kolme paria yhdenmuotoisia kolmioita">
+<figcaption aria-hidden="true">Kolme paria yhdenmuotoisia kolmioita</figcaption>
+</figure>
+</div>
+<div id="kolmio-2" class="exercise" data-difficulty="2">
+<h3 id="mummolan-pihalla">Mummolan pihalla</h3>
+<p>Aurinko paistaa samasta suunnasta kuin Lauran esimerkissÃ¤.</p>
+<ol type="a">
+<li><p>Omenapuun varjo on 5 m pitkÃ¤. Kuinka korkea puu on?</p></li>
+<li><p>Lipputangon varjo on 10 m pitkÃ¤. Kuinka korkea tanko on?</p></li>
+<li><p>Kuinka pitkÃ¤ on 4 m korkean puun varjo?</p></li>
+</ol>
+</div>
+<div id="kolmio-3" class="exercise" data-difficulty="2">
+<h3 id="aurinko-liikkuu-taivaalla">Aurinko liikkuu taivaalla</h3>
+<ol type="a">
+<li><p>Miksi puun varjon pituus muuttuu pÃ¤ivÃ¤n aikana?</p></li>
+<li><p>IltapÃ¤ivÃ¤llÃ¤ Lauran varjo on 4 m. Kuinka pitkÃ¤ mÃ¤nnyn varjo silloin on?</p></li>
+<li><p>Voisiko Laura mitata oman varjonsa aamulla ja mÃ¤nnyn varjon iltapÃ¤ivÃ¤llÃ¤? Perustele.</p></li>
+</ol>
+</div>
+<div id="kolmio-4" class="exercise" data-difficulty="2">
+<h3 id="kokeile-oikeasti">Kokeile oikeasti</h3>
+<p>Mittaa koulun pihalla olevan puun tai lipputangon korkeus Lauran menetelmÃ¤llÃ¤. MitÃ¤ tÃ¤ytyy mitata?</p>
+</div>
+<div id="kolmio-5" class="exercise" data-difficulty="3">
+<h3 id="pohdi">Pohdi</h3>
+<p>EntÃ¤ jos piha viettÃ¤Ã¤ tasaisesti alaspÃ¤in? Toimiiko menetelmÃ¤ edelleen?</p>
+</div>
+<div class="folio">11</div></section>
+</section><script>
+(() => {
+  function mmToPx(mm){ return mm * 96 / 25.4; }
+  const pages = [...document.querySelectorAll('.page')];
+  const report = [];
+  for (const page of pages) {
+    const style = getComputedStyle(page);
+    const bottomPad = parseFloat(style.paddingBottom);
+    const topPad = parseFloat(style.paddingTop);
+    const innerHeight = page.clientHeight - topPad - bottomPad;
+    const children = [...page.children].filter(el => !el.classList.contains('folio'));
+    for (const child of children) {
+      const top = child.offsetTop - topPad;
+      const bottom = top + child.offsetHeight;
+      if (bottom > innerHeight + 1) {
+        report.push({
+          pageId: page.id,
+          spreadId: page.closest('.spread')?.dataset.spreadId || null,
+          className: child.className,
+          overflowPx: +(bottom - innerHeight).toFixed(2),
+          overflowMm: +((bottom - innerHeight) * 25.4 / 96).toFixed(2)
+        });
+      }
+    }
+  }
+  window.__TAJUA_OVERFLOW__ = report;
+  const pre = document.createElement('pre');
+  pre.id = 'overflow-report';
+  pre.style.display = 'none';
+  pre.textContent = JSON.stringify(report, null, 2);
+  document.body.appendChild(pre);
+})();
+</script></body></html>

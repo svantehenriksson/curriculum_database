@@ -10,11 +10,18 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import pypandoc
 import yaml
 from lxml import html as lx
 
 
+def _pandoc_executable() -> str:
+    return pypandoc.get_pandoc_path()
+
+
 def run(args: list[str], source: str | None = None) -> str:
+    if args and args[0] == "pandoc":
+        args = [_pandoc_executable(), *args[1:]]
     return subprocess.run(args, input=source, text=True, capture_output=True, check=True).stdout
 
 
