@@ -1,0 +1,11 @@
+book_id: tajua-reference
+language: fi
+title: TAJUA! — toimituksellinen prototyyppi
+theme: theme.yaml
+start_page: 2
+spreads:
+  - content/01-lausekkeet.md
+  - content/02-vakiotermi.md
+  - content/03-yhtalo.md
+  - content/04-abstrakti.md
+  - content/05-kolmio.md

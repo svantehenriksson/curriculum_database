@@ -1,0 +1,45 @@
+# Proposed v0.1, standardized from the draft reference set.
+# All dimensional values have explicit units. Renderer must not silently scale pages.
+page:
+  width: 210mm
+  height: 297mm
+  inside: 13mm
+  outside: 12mm
+  top: 11mm
+  bottom: 14mm
+  baseline: 1.5mm # spacing increment, not a rigid baseline grid
+  column_gap: 3mm
+  footer_offset: 7mm
+typography:
+  body_family: 'Lato, Arial, sans-serif'
+  body_size: 11.5pt
+  body_line_height: 1.26
+  heading_size: 22pt
+  heading_weight: 700
+  section_size: 14pt
+  exercise_heading_size: 12pt
+  formula_size: 16pt
+  caption_size: 9.5pt
+  caption_line_height: 1.2
+colors:
+  ink: '#222126'
+  burgundy: '#620d3c'
+  muted: '#676568'
+  rule: '#d9d4d7'
+  definition: '#f5f1ee'
+  formula: '#f1f5f6'
+  note: '#edf3f5'
+  diagram_fill: '#f8eab9'
+  diagram_stroke: '#a7864b'
+  white: '#ffffff'
+components:
+  heading_rule_width: 100mm
+  heading_rule_thickness: 0.6pt
+  component_gap: 3mm
+  box_padding: 3mm
+  box_radius: 2mm
+  row_gap: 3mm
+  exercise_rule: 0.5pt
+  exercise_number_width: 7mm
+  exercise_gap: 2.5mm
+  image_max_width: 100%

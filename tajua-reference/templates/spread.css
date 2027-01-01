@@ -1,0 +1,66 @@
+@font-face { font-family:Lato; src:url("../assets/fonts/Lato_400Regular.ttf") format("truetype"); font-style:normal; font-weight:400; }
+@font-face { font-family:Lato; src:url("../assets/fonts/Lato_700Bold.ttf") format("truetype"); font-style:normal; font-weight:700; }
+@font-face { font-family:Lato; src:url("../assets/fonts/Lato_400Regular_Italic.ttf") format("truetype"); font-style:italic; font-weight:400; }
+@font-face { font-family:Lato; src:url("../assets/fonts/Lato_700Bold_Italic.ttf") format("truetype"); font-style:italic; font-weight:700; }
+/* Reference prototype. Shared tokens are injected as CSS custom properties from theme.yaml. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; color: var(--ink); font-family: var(--body-family); font-size:var(--body-size); line-height:var(--body-line-height); }
+body { background:#eee; }
+.spread { display:flex; width:calc(2 * var(--page-width)); height:var(--page-height); margin: 8mm auto; background:white; break-inside:avoid; }
+.page { position:relative; flex:0 0 var(--page-width); width:var(--page-width); height:var(--page-height); padding:var(--top) var(--inside) var(--bottom) var(--outside); counter-reset: exercise; }
+.page.practice { padding-left:var(--inside); padding-right:var(--outside); }
+.page.theory { border-right:0.35pt solid var(--rule); }
+.page h1 { color:var(--burgundy); font-size:var(--heading-size); font-weight:var(--heading-weight); line-height:1.13; margin:0 0 4mm; }
+.page h1::after { display:block; content:""; height:var(--heading-rule-thickness); width:min(100%, var(--heading-rule-width)); background:var(--burgundy); margin-top:1.5mm; }
+h2 { color:var(--burgundy); font-size:var(--section-size); line-height:1.16; margin:0 0 2mm; }
+h3 { font-size:var(--exercise-heading-size); margin:0 0 1.4mm; line-height:1.18; }
+p { margin:0 0 2mm; }
+p:last-child { margin-bottom:0; }
+ul,ol { padding-left:5mm; margin:0 0 2mm; }
+li { margin-bottom:0.8mm; }
+img { display:block; max-width:100%; max-height:72mm; width:auto; height:auto; object-fit:contain; margin:2mm auto; }
+figure { margin:0; }
+figcaption { display:none; }
+.figure-row { display:flex; gap:var(--row-gap); align-items:flex-start; margin:2mm 0 3mm; }
+.figure-row > * { flex:1 1 0; min-width:0; margin:0; }
+.figure-row img { max-height:65mm; width:100%; margin:0 auto; }
+.figure img { margin-top:0; }
+.figure.soft { border-radius:var(--box-radius); background:var(--definition); padding:2mm; }
+.caption { color:var(--muted); font-size:var(--caption-size); line-height:var(--caption-line-height); margin-top:1mm; }
+.formula,.example,.definition,.note { margin:var(--component-gap) 0; border-radius:var(--box-radius); padding:var(--box-padding); break-inside:avoid; }
+.formula,.example { background:var(--formula); }
+.definition { background:var(--definition); }
+.note { background:var(--note); }
+.box-title { font-weight:700; color:var(--burgundy); margin-bottom:1mm; }
+.formula { display:grid; grid-template-columns: minmax(0,1fr) auto minmax(0,0.2fr); gap:2mm; align-items:center; }
+.formula .formula-label { font-size:10pt; color:var(--muted); }
+.formula .formula-unit { font-weight:700; text-align:right; color:var(--burgundy); }
+.formula .formula-expression { color:var(--burgundy); text-align:center; font-size:var(--formula-size); }
+.formula p { margin:0; }
+.math.display { display:block; margin:1.2mm auto 2mm; text-align:center; color:var(--burgundy); font-size:var(--formula-size); }
+.formula .math.display { margin:0; }
+.example .math.display { font-size:14pt; }
+.check { margin-top:1.5mm; font-size:10.5pt; color:var(--ink); }
+.check::before { content:"Tarkistus: "; font-weight:700; color:var(--burgundy); }
+.exercise { position:relative; padding:var(--exercise-gap) 0 var(--exercise-gap) var(--exercise-number-width); border-bottom:var(--exercise-rule) solid var(--rule); break-inside:avoid; }
+.exercise:first-of-type { padding-top:0; }
+.exercise:last-of-type { border-bottom:0; }
+.exercise::before { counter-increment:exercise; content:counter(exercise) "."; position:absolute; left:0; top:var(--exercise-gap); color:var(--burgundy); font-weight:700; }
+.exercise img { margin:2mm auto; max-height:63mm; }
+.exercise p { margin-bottom:1.5mm; }
+.exercise ol { list-style-type:lower-alpha; }
+.exercise .figure-row img { max-height:62mm; }
+.continuation { margin-bottom:4mm; }
+.continuation + h1 { border-top:var(--heading-rule-thickness) solid var(--burgundy); padding-top:3mm; font-size:18pt; }
+.continuation + h1::after { display:none; }
+.folio { position:absolute; bottom:var(--footer-offset); left:var(--outside); right:var(--outside); color:var(--burgundy); font-size:9pt; }
+.practice .folio { text-align:right; }
+@page { size:420mm 297mm; margin:0; }
+@media print {
+  html,body { background:#fff; }
+  .spread { margin:0; break-after:page; }
+  .spread:last-child { break-after:auto; }
+}
+math[display="block"] { display:block; text-align:center; font-size:var(--formula-size); color:var(--burgundy); margin:1.2mm auto 2mm; }
+.formula math[display="block"] { margin:0; }
+.example math[display="block"] { font-size:14pt; }

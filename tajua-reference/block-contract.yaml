@@ -1,0 +1,64 @@
+version: 0.1
+purpose: Proposed semantic contract for the Markdown parser
+# Not executable JSON Schema; map this to the existing renderer's validator.
+document:
+  front_matter:
+    required: [id, title, template, language]
+    template: [theory-practice, theory-continuation-practice]
+  top_level_order: [page.theory, page.practice]
+  page_count: 2
+components:
+  page.theory:
+    requires: [h1]
+    children: [h1, h2, paragraph, list, math, image, figure, figure-row, formula, example, definition, note]
+  page.practice:
+    requires: [h1.Kokeile_itse, exercise]
+    children: [continuation, h1.Kokeile_itse, exercise, note]
+  continuation:
+    optional: true
+    before: h1.Kokeile_itse
+    children: [h2, paragraph, list, math, image, figure, figure-row, formula, example, definition, note]
+  figure:
+    requires: [image]
+    optional_children: [caption]
+    attributes: [class.soft]
+  figure-row:
+    items: 2
+    children: [image, figure]
+  image:
+    requires: [relative_path, alt]
+    attributes: [width]
+    default_width: 100%
+    default_fit: contain
+  caption:
+    syntax: '[caption: text]'
+    body: inline_markdown
+  formula:
+    required_children: [display_math]
+    display_math_count: 1
+    optional_attributes: [label, unit]
+  example:
+    required_attributes: [title]
+    required_children: [steps, check]
+    children: [paragraph, list, math, image, figure, check]
+  check:
+    syntax: '[check: text]'
+    body: inline_markdown
+  definition:
+    required_attributes: [title]
+    body: markdown
+  note:
+    optional_attributes: [title]
+    body: markdown
+  exercise:
+    required_attributes: [id, difficulty]
+    difficulty_values: [1, 2, 3]
+    optional_children: [h3]
+    required_children: [question, solution]
+    valid_children: [h3, paragraph, list, math, image, figure, figure-row, note, solution]
+    solution_count: 1
+    printed_number: auto_per_spread
+  solution:
+    parent: exercise
+    body: markdown
+    student_export: strip

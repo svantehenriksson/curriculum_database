@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="270" viewBox="0 0 720 270">
+  <title>Laura and pine shadow triangles, tenfold scale</title>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse"><path d="M0 0 L7 3.5 L0 7" fill="#746d61"/></marker></defs>
+  <rect x="0" y="0" width="720" height="270" fill="#fff"/>
+  <line x1="20" y1="228" x2="700" y2="228" stroke="#969b89" stroke-width="1.5"/>
+  <!-- Exact shadow lengths in 1:10 ratio: 25.5 and 255; heights 20.4 and 204. -->
+  <path d="M55 228 L80.5 228 L80.5 207.6 Z" fill="#f8eab9" stroke="#ae8437" stroke-width="1.4"/>
+  <path d="M284 228 L539 228 L539 24 Z" fill="#f8eab9" stroke="#ae8437" stroke-width="1.6"/>
+  <path d="M55 228 L80.5 207.6 M284 228 L539 24" fill="none" stroke="#ae8437" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <path d="M75.5 228 V223 H80.5 M529 228 V218 H539" fill="none" stroke="#76634c" stroke-width="1.2"/>
+  <line x1="80.5" y1="228" x2="80.5" y2="207.6" stroke="#58714e" stroke-width="3"/>
+  <line x1="539" y1="228" x2="539" y2="24" stroke="#58714e" stroke-width="3"/>
+  <g stroke="#746d61" stroke-width="1.2" fill="none">
+    <path d="M55 235 V243 M80.5 235 V243 M55 240 H80.5"/>
+    <path d="M284 235 V243 M539 235 V243 M284 240 H539"/>
+    <path d="M551 24 H568 M551 228 H568 M563 24 V228" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M87 208 H104 M87 228 H104 M100 208 V228"/>
+  </g>
+  <g font-family="Lato, Arial, sans-serif" font-size="16" fill="#22201f">
+    <text x="68" y="263" text-anchor="middle">2 m</text>
+    <text x="412" y="263" text-anchor="middle">20 m</text>
+    <text x="581" y="130">?</text>
+    <text x="110" y="221">1,6 m</text>
+    <text x="81" y="195" text-anchor="middle" fill="#58714e">Laura</text>
+    <text x="539" y="15" text-anchor="middle" fill="#58714e">Mänty</text>
+    <text x="315" y="85" fill="#746d61" transform="rotate(-38.66 315 85)">Auringonsäteet</text>
+  </g>
+</svg>
